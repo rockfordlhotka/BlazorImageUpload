@@ -1,0 +1,35 @@
+@page "/photo/{FileName}"
+@rendermode InteractiveServer
+@inject NavigationManager Nav
+@inject ImageService ImageService
+
+<PageTitle>@FileName</PageTitle>
+
+<div class="mb-3 d-flex align-items-center gap-3">
+    <button class="btn btn-outline-secondary" @onclick="GoBack">&#8592; Back</button>
+    <span class="text-muted small">@FileName</span>
+</div>
+
+@if (fileExists)
+{
+    <div class="photo-view-container">
+        <img src="/images/@FileName" alt="@FileName" class="photo-view-image" />
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Photo not found.</div>
+}
+
+@code {
+    [Parameter] public string FileName { get; set; } = string.Empty;
+
+    private bool fileExists;
+
+    protected override void OnParametersSet()
+    {
+        fileExists = ImageService.GetImages().Contains(FileName);
+    }
+
+    private void GoBack() => Nav.NavigateTo("/");
+}
